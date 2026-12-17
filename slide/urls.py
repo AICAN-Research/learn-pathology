@@ -11,6 +11,7 @@ urlpatterns = [
     path('browser/', views.image_browser, name='browser'),
     path('browser/reset', views.reset_image_browser, name='browser_reset'),
     path('thumbnails/<int:slide_id>.jpg', views.load_thumbnail, name='load_thumbnail'),
+    path('uploads/thumbnails/<int:file_id>.jpg', views.load_upload_thumbnail, name='load_upload_thumbnail'),
     #path('browser/grid-view', views.grid_view, name='grid_view'),
     #path('browser/list-view', views.list_view, name='list_view'),
     path('view/<int:slide_id>/', views.whole_slide_view_full, name='view_full'),
@@ -26,5 +27,4 @@ urlpatterns = [
     path('upload/process/', views.process_uploaded_slides, name='process_uploads'),
     path('upload/view/', views.view_uploaded_slides, name='view_uploads'),
     path('edit/<int:slide_id>', views.edit_slide_metadata, name='edit_metadata'),
-] + static('uploads/thumbnails/', document_root=os.path.join(settings.TEMP_UPLOADED_SLIDE_DIR, 'thumbnails'))
-
+]

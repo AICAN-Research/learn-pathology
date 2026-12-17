@@ -362,6 +362,16 @@ def load_thumbnail(request, slide_id):
     return FileResponse(f, content_type='image/jpeg')
 
 
+def load_upload_thumbnail(request, file_id):
+    thumbnail_path = Path(settings.TEMP_UPLOADED_SLIDE_DIR) / "thumbnails" / f"{file_id}.jpg"
+    try:
+        f = thumbnail_path.open("rb")
+    except FileNotFoundError:
+        return HttpResponseNotFound()
+
+    return FileResponse(f, content_type='image/jpeg')
+
+
 @teacher_required
 def edit_general_pathology_tags(request, slide_id):
     """
