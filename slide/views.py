@@ -4,6 +4,7 @@ import shutil
 import string
 import random
 from os.path import join
+from pathlib import Path
 
 import django.urls
 import fast
@@ -12,7 +13,7 @@ from django.contrib import messages
 from django.core.exceptions import MultipleObjectsReturned, ObjectDoesNotExist
 from django.db import transaction
 from django.db.models import Q
-from django.http import HttpResponse, JsonResponse, HttpResponseNotFound
+from django.http import HttpResponse, JsonResponse, HttpResponseNotFound, FileResponse
 from django.shortcuts import render, redirect
 from django.core.files.uploadedfile import UploadedFile
 from django.views.decorators.cache import cache_page
@@ -349,6 +350,16 @@ def create_thumbnail(wsi, path):
             .create(path) \
             .connect(resize) \
             .run()
+
+
+def load_thumbnail(request, slide_id):
+    thumbnail_path = Path(settings.SLIDE_THUMBNAILS_DIR) / f"{slide_id}.jpg"
+    try:
+        f = thumbnail_path.open("rb")
+    except FileNotFoundError:
+        return HttpResponseNotFound()
+
+    return FileResponse(f, content_type='image/jpeg')
 
 
 @teacher_required
