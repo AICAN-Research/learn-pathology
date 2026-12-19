@@ -5,10 +5,11 @@ __pycache__/
 environment
 venv
 env
-media/*
+media/
 thumbnails/*
 uploads/*
 uploaded_slides/*
 uploaded_resources/*
 data/
 .env
+static/
